@@ -5,6 +5,11 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag del release (opcional, ej. v1.0.0)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -55,29 +60,39 @@ jobs:
       - name: Preparar archivo APK y checksum SHA-256
         id: pkg
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            VER=$(grep 'val memoVersionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+            TAG="v${VER}"
+          fi
           APK_SRC=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
           APK_OUT="Memo-${TAG}.apk"
           cp "$APK_SRC" "$APK_OUT"
           sha256sum "$APK_OUT" > "${APK_OUT}.sha256"
+          echo "TAG=$TAG" >> "$GITHUB_OUTPUT"
           echo "APK_NAME=$APK_OUT" >> "$GITHUB_OUTPUT"
 
       - name: Extraer notas desde CHANGELOG.md
         id: notes
         run: |
-          VER="${GITHUB_REF_NAME#v}"
+          TAG="${{ steps.pkg.outputs.TAG }}"
+          VER="${TAG#v}"
           awk -v ver="$VER" '
             $0 ~ "^## \\[" ver "\\]" { flag=1; next }
             flag && /^## \[/ { exit }
             flag { print }
           ' CHANGELOG.md > release_notes.md
           if [ ! -s release_notes.md ]; then
-            echo "Release ${GITHUB_REF_NAME} de Memo." > release_notes.md
+            echo "Release ${TAG} de Memo." > release_notes.md
           fi
 
       - name: Publicar GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.pkg.outputs.TAG }}
           files: |
             ${{ steps.pkg.outputs.APK_NAME }}
             ${{ steps.pkg.outputs.APK_NAME }}.sha256
