@@ -10,8 +10,8 @@ plugins {
 }
 
 // Versionado semántico único para la app y los tags de Git (vX.Y.Z)
-val memoVersionCode = 1
-val memoVersionName = "1.0.0"
+val memoVersionCode = System.getenv("MEMO_VERSION_CODE")?.toIntOrNull() ?: 2
+val memoVersionName = System.getenv("MEMO_VERSION_NAME") ?: "1.0.1"
 
 // Repositorio de GitHub configurable (cambiar <usuario>/<repo> por el definitivo)
 val githubOwner = System.getenv("MEMO_GITHUB_OWNER") ?: "GaboDev24"

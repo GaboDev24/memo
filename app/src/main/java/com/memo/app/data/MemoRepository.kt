@@ -53,6 +53,26 @@ class MemoRepository @Inject constructor(
         }
     }
 
+    suspend fun getGlobalStreaksNow(): GlobalStreakSummary {
+        return StreakCalculator.computeGlobalStreaks(habitDayDao.getAll(), clock.today())
+    }
+
+    fun observeOtherActiveHabitsToday(): Flow<List<HabitEntity>> {
+        return combine(
+            habitDao.observeActiveHabits(),
+            habitDayDao.observeAll()
+        ) { habits, allDays ->
+            val today = clock.today()
+            val todayStr = today.toString()
+            val todayIds = allDays.filter { it.date == todayStr }.mapTo(HashSet()) { it.habitId }
+            habits.filter { habit ->
+                !habit.archived &&
+                    !HabitScheduleCalculator.isScheduledOn(habit, today) &&
+                    habit.id !in todayIds
+            }
+        }
+    }
+
     fun observeTodayItems(): Flow<List<TodayHabitItem>> {
         return combine(
             habitDao.observeActiveHabits(),

@@ -63,7 +63,7 @@ fun HabitFormScreen(
     }
 
     Scaffold(
-        containerColor = MemoColors.Black,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 title = {
@@ -75,9 +75,9 @@ fun HabitFormScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MemoColors.Black,
-                    titleContentColor = MemoColors.White,
-                    navigationIconContentColor = MemoColors.White
+                    containerColor = MaterialTheme.colorScheme.background,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onBackground
                 )
             )
         }
@@ -102,7 +102,7 @@ fun HabitFormScreen(
             )
 
             // Selector de icono
-            Text("Icono", style = MaterialTheme.typography.titleMedium, color = MemoColors.White)
+            Text("Icono", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.horizontalScroll(rememberScrollState())
@@ -128,8 +128,8 @@ fun HabitFormScreen(
             // Días en que aplica
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = MemoColors.SurfaceDark,
-                border = BorderStroke(1.dp, MemoColors.CharcoalLight),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -142,8 +142,8 @@ fun HabitFormScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Todos los días", style = MaterialTheme.typography.titleMedium, color = MemoColors.White)
-                            Text("Racha diaria sin saltear", style = MaterialTheme.typography.bodyMedium, color = MemoColors.MutedText)
+                            Text("Todos los días", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                            Text("Racha diaria sin saltear", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Switch(
                             checked = state.everyDay,
@@ -214,7 +214,7 @@ fun HabitFormScreen(
                                 Text(
                                     text = "Cada ${state.everyNDays} días",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = MemoColors.White
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 OutlinedButton(onClick = { viewModel.setEveryNDays(state.everyNDays + 1) }) {
                                     Text("+")
@@ -228,15 +228,15 @@ fun HabitFormScreen(
             // Recordatorios y franja horaria
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = MemoColors.SurfaceDark,
-                border = BorderStroke(1.dp, MemoColors.CharcoalLight),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("Recordatorios", style = MaterialTheme.typography.titleMedium, color = MemoColors.White)
+                    Text("Recordatorios", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
 
                     val intervals = if (state.debugShortIntervals) {
                         listOf(1 to "1 min", 2 to "2 min", 5 to "5 min", 120 to "2 h")
@@ -278,7 +278,7 @@ fun HabitFormScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Avisos de esta racha", color = MemoColors.White)
+                        Text("Avisos de esta racha", color = MaterialTheme.colorScheme.onSurface)
                         Switch(
                             checked = state.notificationsEnabled,
                             onCheckedChange = viewModel::setNotificationsEnabled,
@@ -346,13 +346,13 @@ private fun TimeStepperRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text(label, color = MemoColors.MutedText, style = MaterialTheme.typography.bodyMedium)
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(onClick = { onChange((minutes - 30).coerceAtLeast(0)) }) {
                 Text("-30m")
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Text(formatted, color = MemoColors.White, style = MaterialTheme.typography.labelLarge)
+            Text(formatted, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge)
             Spacer(modifier = Modifier.width(8.dp))
             OutlinedButton(onClick = { onChange((minutes + 30).coerceAtMost(23 * 60 + 30)) }) {
                 Text("+30m")

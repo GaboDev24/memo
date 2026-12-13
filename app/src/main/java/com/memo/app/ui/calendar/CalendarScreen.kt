@@ -64,15 +64,15 @@ fun CalendarScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(MemoColors.Black),
+            .background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = MemoColors.SurfaceDark,
-                border = BorderStroke(1.dp, MemoColors.CharcoalLight),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -84,12 +84,12 @@ fun CalendarScreen(
                         Text(
                             text = "${state.streakSummary.currentStreak} días seguidos",
                             style = MaterialTheme.typography.headlineMedium,
-                            color = MemoColors.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = "Mejor racha global: ${state.streakSummary.bestStreak} días",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MemoColors.MutedText
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     FlameView(
@@ -114,19 +114,19 @@ fun CalendarScreen(
                     Icon(
                         Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
                         contentDescription = "Mes anterior",
-                        tint = MemoColors.White
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
                 Text(
                     text = "$monthName ${state.currentMonth.year}",
                     style = MaterialTheme.typography.titleMedium,
-                    color = MemoColors.White
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 IconButton(onClick = viewModel::nextMonth) {
                     Icon(
                         Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = "Mes siguiente",
-                        tint = MemoColors.White
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }
@@ -140,7 +140,7 @@ fun CalendarScreen(
                     Text(
                         text = label,
                         textAlign = TextAlign.Center,
-                        color = MemoColors.MutedText,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.weight(1f)
                     )
@@ -183,14 +183,14 @@ fun CalendarScreen(
                 Text(
                     text = "Rachas por hábito",
                     style = MaterialTheme.typography.titleMedium,
-                    color = MemoColors.White,
+                    color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(top = 8.dp)
                 )
             }
             items(state.habitStreaks, key = { it.first.id }) { (habit, summary) ->
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = MemoColors.SurfaceDark,
+                    color = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -198,10 +198,10 @@ fun CalendarScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(14.dp)
                     ) {
-                        Text(habit.name, color = MemoColors.White, style = MaterialTheme.typography.titleMedium)
+                        Text(habit.name, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMedium)
                         Text(
                             text = "Actual ${summary.currentStreak} d · Mejor ${summary.bestStreak} d",
-                            color = MemoColors.MutedText,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.labelLarge
                         )
                     }
@@ -215,8 +215,8 @@ fun CalendarScreen(
     if (selDate != null) {
         ModalBottomSheet(
             onDismissRequest = viewModel::clearSelection,
-            containerColor = MemoColors.SurfaceDark,
-            contentColor = MemoColors.White
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column(
                 modifier = Modifier
@@ -227,17 +227,17 @@ fun CalendarScreen(
                 Text(
                     text = "Detalle del ${selDate.dayOfMonth}/${selDate.monthValue}/${selDate.year}",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MemoColors.White
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 if (state.selectedDetails.isEmpty()) {
-                    Text("No había rachas activas ese día.", color = MemoColors.MutedText)
+                    Text("No había rachas activas ese día.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     state.selectedDetails.forEach { detail ->
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
                                 text = detail.habit.name,
                                 style = MaterialTheme.typography.titleMedium,
-                                color = MemoColors.White
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 listOf(
@@ -273,16 +273,16 @@ private fun CalendarDayBox(
     modifier: Modifier = Modifier
 ) {
     val bgColor = when (cell.outcome) {
-        DayOutcome.PERFECT -> MemoColors.RedSoft
+        DayOutcome.PERFECT -> MaterialTheme.colorScheme.primaryContainer
         DayOutcome.PARTIAL -> MemoColors.RedDark
-        DayOutcome.FAILED -> MemoColors.Charcoal
-        DayOutcome.IN_PROGRESS -> MemoColors.SurfaceDark
-        DayOutcome.NO_TASKS -> MemoColors.Black
+        DayOutcome.FAILED -> MaterialTheme.colorScheme.surfaceVariant
+        DayOutcome.IN_PROGRESS -> MaterialTheme.colorScheme.surface
+        DayOutcome.NO_TASKS -> MaterialTheme.colorScheme.background
     }
     val borderColor = when (cell.outcome) {
         DayOutcome.PERFECT -> MemoColors.RedPrimary
-        DayOutcome.IN_PROGRESS -> MemoColors.White
-        else -> MemoColors.CharcoalLight
+        DayOutcome.IN_PROGRESS -> MaterialTheme.colorScheme.onBackground
+        else -> MaterialTheme.colorScheme.outline
     }
 
     Box(
@@ -304,7 +304,7 @@ private fun CalendarDayBox(
                 Text(
                     text = cell.date.dayOfMonth.toString(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MemoColors.White,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -312,7 +312,11 @@ private fun CalendarDayBox(
             Text(
                 text = cell.date.dayOfMonth.toString(),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (cell.outcome == DayOutcome.FAILED) MemoColors.RedPrimary else MemoColors.White
+                color = when (cell.outcome) {
+                    DayOutcome.FAILED -> MemoColors.RedPrimary
+                    DayOutcome.PARTIAL -> MemoColors.White
+                    else -> MaterialTheme.colorScheme.onSurface
+                }
             )
         }
     }

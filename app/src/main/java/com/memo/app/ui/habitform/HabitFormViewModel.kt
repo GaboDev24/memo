@@ -177,8 +177,8 @@ class HabitFormViewModel @Inject constructor(
                 createdAt = existing?.createdAt ?: clock.nowMillis()
             )
             repository.saveHabit(entity)
-            schedulingCoordinator.rescheduleAll()
-            schedulingCoordinator.updateWidgets()
+            runCatching { schedulingCoordinator.rescheduleAll() }
+            runCatching { schedulingCoordinator.updateWidgets() }
             _uiState.update { it.copy(saved = true) }
         }
     }

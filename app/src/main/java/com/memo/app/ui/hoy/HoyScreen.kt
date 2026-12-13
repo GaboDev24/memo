@@ -86,10 +86,10 @@ fun HoyScreen(
             item {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = MemoColors.SurfaceDark,
+                    color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(
                         width = 1.dp,
-                        color = if (state.streakSummary.flameState.isLit) MemoColors.RedPrimary else MemoColors.CharcoalLight
+                        color = if (state.streakSummary.flameState.isLit) MemoColors.RedPrimary else MaterialTheme.colorScheme.outline
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -110,12 +110,12 @@ fun HoyScreen(
                                     Text(
                                         text = "${state.streakSummary.currentStreak} días seguidos",
                                         style = MaterialTheme.typography.headlineMedium,
-                                        color = MemoColors.White
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
                                         text = "Mejor racha: ${state.streakSummary.bestStreak} días",
                                         style = MaterialTheme.typography.labelLarge,
-                                        color = MemoColors.MutedText
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
@@ -130,7 +130,7 @@ fun HoyScreen(
                         Text(
                             text = state.toadMessage,
                             style = MaterialTheme.typography.bodyLarge,
-                            color = MemoColors.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -140,7 +140,7 @@ fun HoyScreen(
                 item {
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = MemoColors.Charcoal,
+                        color = MaterialTheme.colorScheme.surfaceVariant,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -150,13 +150,13 @@ fun HoyScreen(
                             Text(
                                 text = "Sin rachas para hoy",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = MemoColors.White
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = "Tocá el botón + para armar tu primera racha.",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MemoColors.MutedText
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -187,7 +187,7 @@ fun HoyScreen(
                     Text(
                         text = "Resueltas hoy (${finishedItems.size})",
                         style = MaterialTheme.typography.titleMedium,
-                        color = MemoColors.MutedText,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
                     )
                 }
@@ -197,6 +197,51 @@ fun HoyScreen(
                         onUndo = { viewModel.undoToPending(item.habit.id) },
                         onEdit = { onEditHabit(item.habit.id) }
                     )
+                }
+            }
+
+            if (state.otherDayHabits.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "Otros días (${state.otherDayHabits.size})",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+                items(state.otherDayHabits, key = { "other_${it.id}" }) { habit ->
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onEditHabit(habit.id) }
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+                        ) {
+                            Icon(
+                                imageVector = HabitIcons.resolve(habit.icon),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = habit.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = if (habit.paused) "Pausada · tocá para editar" else "No aplica hoy · tocá para editar",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
@@ -214,7 +259,7 @@ private fun PendingHabitRow(
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = MemoColors.SurfaceDark,
+        color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.5.dp, MemoColors.RedPrimary),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -234,20 +279,20 @@ private fun PendingHabitRow(
                     Text(
                         text = item.habit.name,
                         style = MaterialTheme.typography.titleMedium,
-                        color = MemoColors.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = "Racha: ${item.streak.currentStreak} d · cada ${formatInterval(item.habit.reminderIntervalMinutes)}",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MemoColors.MutedText
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 IconButton(onClick = onEdit, modifier = Modifier.size(48.dp)) {
                     Icon(
                         imageVector = Icons.Rounded.Edit,
                         contentDescription = "Editar ${item.habit.name}",
-                        tint = MemoColors.MutedText
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -274,8 +319,8 @@ private fun PendingHabitRow(
 
                 OutlinedButton(
                     onClick = onSkip,
-                    border = BorderStroke(1.dp, MemoColors.CharcoalLight),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MemoColors.MutedText),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
                     Icon(Icons.Rounded.Block, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -296,7 +341,7 @@ private fun FinishedHabitRow(
     val isDone = item.status == HabitDayStatus.DONE
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = MemoColors.Charcoal,
+        color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onEdit)
@@ -308,7 +353,7 @@ private fun FinishedHabitRow(
             Icon(
                 imageVector = if (isDone) Icons.Rounded.Check else Icons.Rounded.Block,
                 contentDescription = null,
-                tint = if (isDone) MemoColors.White else MemoColors.RedPrimary,
+                tint = if (isDone) MaterialTheme.colorScheme.onSurface else MemoColors.RedPrimary,
                 modifier = Modifier.size(22.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
@@ -316,20 +361,20 @@ private fun FinishedHabitRow(
                 Text(
                     text = item.habit.name,
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (isDone) MemoColors.White else MemoColors.MutedText,
+                    color = if (isDone) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     textDecoration = if (isDone) TextDecoration.None else TextDecoration.LineThrough
                 )
                 Text(
                     text = if (isDone) "Hecha · racha ${item.streak.currentStreak} d" else "Omitida hoy",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MemoColors.MutedText
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             IconButton(onClick = onUndo, modifier = Modifier.size(48.dp)) {
                 Icon(
                     imageVector = Icons.Rounded.Replay,
                     contentDescription = "Deshacer ${item.habit.name}",
-                    tint = MemoColors.White
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
         }

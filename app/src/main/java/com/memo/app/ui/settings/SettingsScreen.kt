@@ -90,25 +90,25 @@ fun SettingsScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(MemoColors.Black),
+            .background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Text("Ajustes", style = MaterialTheme.typography.headlineLarge, color = MemoColors.White)
+            Text("Ajustes", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
         }
 
         state.statusMessage?.let { msg ->
             item {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = MemoColors.RedSoft,
+                    color = MaterialTheme.colorScheme.primaryContainer,
                     border = BorderStroke(1.dp, MemoColors.RedPrimary),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         text = msg,
-                        color = MemoColors.White,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(12.dp)
                     )
@@ -121,7 +121,7 @@ fun SettingsScreen(
             item {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = MemoColors.SurfaceDark,
+                    color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.5.dp, MemoColors.RedPrimary),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -129,13 +129,13 @@ fun SettingsScreen(
                         Text(
                             text = "Nueva versión disponible: $newVer",
                             style = MaterialTheme.typography.titleMedium,
-                            color = MemoColors.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         if (state.settings.latestReleaseNotes.isNotBlank()) {
                             Text(
                                 text = state.settings.latestReleaseNotes,
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MemoColors.MutedText
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         state.updateProgress?.let { p ->
@@ -189,12 +189,12 @@ fun SettingsScreen(
             SettingsCard(title = "Diagnóstico de alarmas") {
                 Text(
                     text = "Próxima alarma: ${state.diagnostics.nextAlarmLabel}",
-                    color = MemoColors.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
                     text = "Permiso notificaciones: ${if (state.diagnostics.hasNotificationPermission) "Activo" else "Falta otorgar"}",
-                    color = if (state.diagnostics.hasNotificationPermission) MemoColors.MutedText else MemoColors.RedPrimary
+                    color = if (state.diagnostics.hasNotificationPermission) MaterialTheme.colorScheme.onSurfaceVariant else MemoColors.RedPrimary
                 )
                 if (!state.diagnostics.hasNotificationPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     OutlinedButton(onClick = { notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }) {
@@ -203,7 +203,7 @@ fun SettingsScreen(
                 }
                 Text(
                     text = "Alarmas exactas: ${if (state.diagnostics.canScheduleExactAlarms) "Permitidas" else "Restringidas"}",
-                    color = if (state.diagnostics.canScheduleExactAlarms) MemoColors.MutedText else MemoColors.RedPrimary
+                    color = if (state.diagnostics.canScheduleExactAlarms) MaterialTheme.colorScheme.onSurfaceVariant else MemoColors.RedPrimary
                 )
                 if (!state.diagnostics.canScheduleExactAlarms && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     OutlinedButton(onClick = {
@@ -219,7 +219,7 @@ fun SettingsScreen(
                 }
                 Text(
                     text = "Batería sin restricciones: ${if (state.diagnostics.isIgnoringBatteryOptimizations) "Sí" else "No (recomendado excluir)"}",
-                    color = MemoColors.MutedText
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (!state.diagnostics.isIgnoringBatteryOptimizations) {
                     OutlinedButton(onClick = {
@@ -327,11 +327,11 @@ fun SettingsScreen(
             SettingsCard(title = "Actualizaciones (GitHub Releases)") {
                 Text(
                     text = "Versión instalada: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                    color = MemoColors.White
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "Última revisión: $lastCheck",
-                    color = MemoColors.MutedText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 SwitchRow(
@@ -360,15 +360,15 @@ private fun SettingsCard(
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = MemoColors.SurfaceDark,
-        border = BorderStroke(1.dp, MemoColors.CharcoalLight),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = MemoColors.White)
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             content()
         }
     }
@@ -385,7 +385,7 @@ private fun SwitchRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text(label, color = MemoColors.White, modifier = Modifier.weight(1f))
+        Text(label, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,

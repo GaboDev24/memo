@@ -50,6 +50,21 @@ jobs:
             echo "SIGNED=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Calcular versión desde tag o build.gradle.kts
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            VER=$(grep 'val memoVersionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+            TAG="v${VER}"
+          fi
+          CLEAN_VER="${TAG#v}"
+          echo "TAG=$TAG" >> "$GITHUB_OUTPUT"
+          echo "MEMO_VERSION_NAME=$CLEAN_VER" >> "$GITHUB_ENV"
+
       - name: Compilar APK de release
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -60,14 +75,7 @@ jobs:
       - name: Preparar archivo APK y checksum SHA-256
         id: pkg
         run: |
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            TAG="${GITHUB_REF_NAME}"
-          elif [ -n "${{ inputs.tag }}" ]; then
-            TAG="${{ inputs.tag }}"
-          else
-            VER=$(grep 'val memoVersionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
-            TAG="v${VER}"
-          fi
+          TAG="${{ steps.ver.outputs.TAG }}"
           APK_SRC=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
           APK_OUT="Memo-${TAG}.apk"
           cp "$APK_SRC" "$APK_OUT"

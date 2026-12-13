@@ -183,30 +183,6 @@ class GitHubUpdater @Inject constructor(
     }
 
     fun launchInstaller(apkFile: File) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // PackageInstaller con USER_ACTION_NOT_REQUIRED cuando el sistema lo permita
-            val installer = context.packageManager.packageInstaller
-            val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-                setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
-            }
-            val sessionId = installer.createSession(params)
-            installer.openSession(sessionId).use { session ->
-                session.openWrite("memo_update", 0, apkFile.length()).use { out ->
-                    apkFile.inputStream().use { it.copyTo(out) }
-                    session.fsync(out)
-                }
-                val callbackIntent = Intent(context, MainActivityLauncherPlaceholder::class.java)
-                val pending = PendingIntent.getBroadcast(
-                    context,
-                    sessionId,
-                    callbackIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                session.commit(pending.intentSender)
-                return
-            }
-        }
-
         val uri = FileProvider.getUriForFile(
             context,
             "${context.packageName}.fileprovider",
@@ -252,5 +228,3 @@ class GitHubUpdater @Inject constructor(
         }.toSet()
     }
 }
-
-private class MainActivityLauncherPlaceholder

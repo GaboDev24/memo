@@ -240,6 +240,13 @@ class SettingsViewModel @Inject constructor(
                 checksumUrl = settings.latestChecksumUrl,
                 onProgress = { p -> localState.update { it.copy(updateProgress = p) } }
             ).onSuccess { file ->
+                settingsRepository.saveUpdateCheckResult(
+                    checkedAtEpoch = settings.lastUpdateCheckEpoch,
+                    version = "",
+                    notes = "",
+                    apkUrl = "",
+                    checksumUrl = ""
+                )
                 localState.update { it.copy(isBusy = false, updateProgress = null) }
                 updater.launchInstaller(file)
             }.onFailure { err ->

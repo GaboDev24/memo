@@ -91,10 +91,12 @@ class MainActivity : ComponentActivity() {
                 val showBottomBar = tabs.any { it.route == currentRoute }
 
                 Scaffold(
-                    containerColor = MemoColors.Black,
+                    containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
                     bottomBar = {
                         if (showBottomBar) {
-                            NavigationBar(containerColor = MemoColors.SurfaceDark) {
+                            NavigationBar(
+                                containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface
+                            ) {
                                 tabs.forEach { tab ->
                                     NavigationBarItem(
                                         selected = currentRoute == tab.route,
@@ -110,9 +112,9 @@ class MainActivity : ComponentActivity() {
                                         colors = NavigationBarItemDefaults.colors(
                                             selectedIconColor = MemoColors.RedPrimary,
                                             selectedTextColor = MemoColors.RedPrimary,
-                                            unselectedIconColor = MemoColors.MutedText,
-                                            unselectedTextColor = MemoColors.MutedText,
-                                            indicatorColor = MemoColors.RedSoft
+                                            unselectedIconColor = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+                                            unselectedTextColor = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+                                            indicatorColor = androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer
                                         )
                                     )
                                 }

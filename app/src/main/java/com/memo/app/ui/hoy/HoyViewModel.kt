@@ -22,6 +22,7 @@ import javax.inject.Inject
 
 data class HoyUiState(
     val items: List<TodayHabitItem> = emptyList(),
+    val otherDayHabits: List<com.memo.app.data.local.HabitEntity> = emptyList(),
     val streakSummary: GlobalStreakSummary = GlobalStreakSummary(
         currentStreak = 0,
         bestStreak = 0,
@@ -49,9 +50,10 @@ class HoyViewModel @Inject constructor(
 
     val uiState: StateFlow<HoyUiState> = combine(
         repository.observeTodayItems(),
+        repository.observeOtherActiveHabitsToday(),
         repository.observeGlobalStreaks(),
         settingsRepository.settingsFlow
-    ) { items, summary, settings ->
+    ) { items, otherHabits, summary, settings ->
         val pendingCount = items.count { it.status == HabitDayStatus.PENDING }
         val nowMinutes = clock.nowLocalMinutes()
         val outsideWindow = nowMinutes < settings.defaultWindowStartMinutes ||
@@ -76,6 +78,7 @@ class HoyViewModel @Inject constructor(
 
         HoyUiState(
             items = items,
+            otherDayHabits = otherHabits,
             streakSummary = summary,
             toadMood = mood,
             toadMessage = message,
@@ -89,17 +92,15 @@ class HoyViewModel @Inject constructor(
 
     fun markDone(habitId: Long) {
         viewModelScope.launch {
-            val wasLit = uiState.value.streakSummary.flameState.isLit
+            val wasLit = repository.getGlobalStreaksNow().flameState.isLit
             repository.setHabitDayStatus(habitId, clock.today(), HabitDayStatus.DONE)
             schedulingCoordinator.cancelHabitReminders(habitId)
             schedulingCoordinator.updateWidgets()
 
-            // Verificar si esta acción encendió la llama recién ahora
-            val pendingAfter = uiState.value.items.count {
-                it.habit.id != habitId && it.status == HabitDayStatus.PENDING
-            }
-            if (!wasLit && pendingAfter == 0) {
-                schedulingCoordinator.notifyFlameLitIfNeeded(uiState.value.streakSummary.currentStreak + 1)
+            // Calcular la racha real desde la base de datos después de guardar
+            val afterSummary = repository.getGlobalStreaksNow()
+            if (!wasLit && afterSummary.flameState.isLit) {
+                schedulingCoordinator.notifyFlameLitIfNeeded(afterSummary.currentStreak)
             }
         }
     }

@@ -55,7 +55,7 @@ fun SummaryScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(MemoColors.Black),
+            .background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -69,19 +69,19 @@ fun SummaryScreen(
                     Icon(
                         Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
                         contentDescription = "Mes anterior",
-                        tint = MemoColors.White
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
                 Text(
                     text = "$monthName ${summary.yearMonth.year}",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MemoColors.White
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 IconButton(onClick = viewModel::nextMonth) {
                     Icon(
                         Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = "Mes siguiente",
-                        tint = MemoColors.White
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }
@@ -91,8 +91,8 @@ fun SummaryScreen(
         item {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = MemoColors.SurfaceDark,
-                border = BorderStroke(1.dp, MemoColors.CharcoalLight),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -104,7 +104,7 @@ fun SummaryScreen(
                     Text(
                         text = summary.toadMessage,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MemoColors.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -142,14 +142,14 @@ fun SummaryScreen(
             item {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = MemoColors.SurfaceDark,
+                    color = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
                             text = "Actividad diaria",
                             style = MaterialTheme.typography.titleMedium,
-                            color = MemoColors.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Row(
@@ -165,9 +165,9 @@ fun SummaryScreen(
                                 }
                                 val barColor = when (pt.outcome) {
                                     DayOutcome.PERFECT -> MemoColors.RedPrimary
-                                    DayOutcome.PARTIAL -> MemoColors.White
+                                    DayOutcome.PARTIAL -> MaterialTheme.colorScheme.onSurface
                                     DayOutcome.FAILED -> MemoColors.RedDark
-                                    else -> MemoColors.CharcoalLight
+                                    else -> MaterialTheme.colorScheme.outline
                                 }
                                 Box(
                                     modifier = Modifier
@@ -187,13 +187,13 @@ fun SummaryScreen(
                 Text(
                     text = "Ranking de rachas",
                     style = MaterialTheme.typography.titleMedium,
-                    color = MemoColors.White
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             }
             items(summary.ranking, key = { it.habitId }) { item ->
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = MemoColors.SurfaceDark,
+                    color = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -202,16 +202,16 @@ fun SummaryScreen(
                         modifier = Modifier.padding(14.dp)
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(item.habitName, color = MemoColors.White, style = MaterialTheme.typography.titleMedium)
+                            Text(item.habitName, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMedium)
                             Text(
                                 text = "${item.doneCount} de ${item.totalCount} días",
-                                color = MemoColors.MutedText,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
                         Text(
                             text = "${item.completionPercent}%",
-                            color = if (item.completionPercent >= 80) MemoColors.RedPrimary else MemoColors.White,
+                            color = if (item.completionPercent >= 80) MemoColors.RedPrimary else MaterialTheme.colorScheme.onSurface,
                             style = MaterialTheme.typography.headlineMedium
                         )
                     }
@@ -231,8 +231,8 @@ private fun MetricBox(
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = MemoColors.SurfaceDark,
-        border = BorderStroke(1.dp, MemoColors.CharcoalLight),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         modifier = modifier
     ) {
         Column(
@@ -248,10 +248,10 @@ private fun MetricBox(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                 }
-                Text(value, style = MaterialTheme.typography.headlineMedium, color = MemoColors.White)
+                Text(value, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
             }
             Spacer(modifier = Modifier.height(4.dp))
-            Text(label, style = MaterialTheme.typography.labelSmall, color = MemoColors.MutedText)
+            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

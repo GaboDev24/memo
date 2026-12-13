@@ -63,7 +63,7 @@ fun NotesScreen(
     var editingNote by remember { mutableStateOf<NoteEntity?>(null) }
 
     Scaffold(
-        containerColor = MemoColors.Black,
+        containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
             FloatingActionButton(
                 onClick = {
@@ -88,7 +88,7 @@ fun NotesScreen(
                 Text(
                     text = "Notas de recordatorio",
                     style = MaterialTheme.typography.headlineLarge,
-                    color = MemoColors.White
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             }
 
@@ -112,7 +112,7 @@ fun NotesScreen(
 
             if (state.activeNotes.isNotEmpty()) {
                 item {
-                    Text("Activas", style = MaterialTheme.typography.titleMedium, color = MemoColors.White)
+                    Text("Activas", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 }
                 items(state.activeNotes, key = { it.id }) { note ->
                     NoteRow(
@@ -130,7 +130,7 @@ fun NotesScreen(
 
             if (state.completedNotes.isNotEmpty()) {
                 item {
-                    Text("Completadas", style = MaterialTheme.typography.titleMedium, color = MemoColors.MutedText)
+                    Text("Completadas", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 items(state.completedNotes, key = { it.id }) { note ->
                     NoteRow(
@@ -147,12 +147,12 @@ fun NotesScreen(
                 item {
                     Surface(
                         shape = RoundedCornerShape(14.dp),
-                        color = MemoColors.SurfaceDark,
+                        color = MaterialTheme.colorScheme.surface,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
                             text = "No tenés notas. Tocá + para que te avise en unos minutos u horas.",
-                            color = MemoColors.MutedText,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(20.dp)
                         )
                     }
@@ -170,9 +170,9 @@ fun NotesScreen(
 
         AlertDialog(
             onDismissRequest = { showDialog = false },
-            containerColor = MemoColors.SurfaceDark,
-            titleContentColor = MemoColors.White,
-            textContentColor = MemoColors.White,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            textContentColor = MaterialTheme.colorScheme.onSurface,
             title = { Text(if (editingNote == null) "Nueva nota" else "Editar nota") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -211,7 +211,7 @@ fun NotesScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showDialog = false }) {
-                    Text("Cancelar", color = MemoColors.MutedText)
+                    Text("Cancelar", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         )
@@ -229,8 +229,8 @@ private fun NoteRow(
     val formatter = remember { SimpleDateFormat("dd/MM HH:mm", Locale("es", "AR")) }
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = MemoColors.SurfaceDark,
-        border = BorderStroke(1.dp, if (isOverdue) MemoColors.RedPrimary else MemoColors.CharcoalLight),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, if (isOverdue) MemoColors.RedPrimary else MaterialTheme.colorScheme.outline),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -238,21 +238,21 @@ private fun NoteRow(
             modifier = Modifier.padding(14.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(note.text, style = MaterialTheme.typography.titleMedium, color = MemoColors.White)
+                Text(note.text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                 Text(
                     text = "Aviso: ${formatter.format(Date(note.remindAt))}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (isOverdue) MemoColors.RedPrimary else MemoColors.MutedText
+                    color = if (isOverdue) MemoColors.RedPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             if (onDone != null) {
                 IconButton(onClick = onDone, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Rounded.Check, contentDescription = "Listo", tint = MemoColors.White)
+                    Icon(Icons.Rounded.Check, contentDescription = "Listo", tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
             if (onEdit != null) {
                 IconButton(onClick = onEdit, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Rounded.Edit, contentDescription = "Editar", tint = MemoColors.MutedText)
+                    Icon(Icons.Rounded.Edit, contentDescription = "Editar", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
