@@ -1,6 +1,6 @@
 # Memo
 
-[![Último Release](https://img.shields.io/github/v/release/usuario/memo?label=Descargar%20APK&color=E11D2E)](https://github.com/usuario/memo/releases/latest)
+[![Último Release](https://img.shields.io/github/v/release/GaboDev24/memo?label=Descargar%20APK&color=E11D2E)](https://github.com/GaboDev24/memo/releases/latest)
 
 **Memo** es una app personal para Android (Kotlin + Jetpack Compose) que te recuerda las **rachas** (hábitos y tareas) que tenés que cumplir, insiste cada cierta cantidad de horas hasta que las marques como hechas, incluye widgets de pantalla de inicio, calendario mensual, resumen mensual, notas rápidas y un personaje principal: un **sapo**.
 
@@ -8,11 +8,11 @@
 
 ## Descarga e instalación en el celular
 
-Descargá la última versión desde [Releases](https://github.com/usuario/memo/releases/latest).
+Descargá la última versión desde [Releases](https://github.com/GaboDev24/memo/releases/latest).
 
 > **Importante**: para que el enlace de descarga directa y la auto-actualización dentro de la app funcionen sin iniciar sesión ni usar tokens, el repositorio de GitHub debe ser **público**. Si lo dejás privado, solo vas a poder descargar el APK logueado en GitHub.
 
-1. Abrí [Releases](https://github.com/usuario/memo/releases/latest) desde el navegador del celular y bajá `Memo-vX.Y.Z.apk`.
+1. Abrí [Releases](https://github.com/GaboDev24/memo/releases/latest) desde el navegador del celular y bajá `Memo-vX.Y.Z.apk`.
 2. Si Android te avisa, habilitá **"Instalar apps de esta fuente"** para tu navegador.
 3. Instalá el APK y, al abrir Memo, aceptá los permisos de **Notificaciones** y **Alarmas exactas** (podés verificar todo en **Ajustes → Diagnóstico de alarmas**).
 

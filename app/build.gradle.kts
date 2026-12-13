@@ -14,7 +14,7 @@ val memoVersionCode = 1
 val memoVersionName = "1.0.0"
 
 // Repositorio de GitHub configurable (cambiar <usuario>/<repo> por el definitivo)
-val githubOwner = System.getenv("MEMO_GITHUB_OWNER") ?: "usuario"
+val githubOwner = System.getenv("MEMO_GITHUB_OWNER") ?: "GaboDev24"
 val githubRepo = System.getenv("MEMO_GITHUB_REPO") ?: "memo"
 
 android {
