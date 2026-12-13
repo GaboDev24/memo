@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maqueta visual de referencia para Memo en paleta rojo, negro y blanco." />
+  <title>Memo: maqueta visual de referencia</title>
+  <style>
+    /* Hallmark v2.0.0 · custom direction (rojo, negro, blanco) · referencia estructural para Compose */
+    :root {
+      --memo-black: #050507;
+      --memo-surface: #0e0e10;
+      --memo-charcoal: #1a1a1e;
+      --memo-border: #2e2e35;
+      --memo-red: #e11d2e;
+      --memo-red-dark: #8c0d18;
+      --memo-red-soft: #2b0b0e;
+      --memo-red-text: #ff6b78;
+      --memo-white: #f8f8fa;
+      --memo-muted: #b3b3bc;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--memo-black);
+      color: var(--memo-white);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      line-height: 1.45;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--memo-red);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--memo-border);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+      overflow-wrap: break-word;
+      min-width: 0;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      color: var(--memo-muted);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 24px;
+    }
+
+    .screen-card {
+      background: var(--memo-black);
+      color: var(--memo-white);
+      border: 1px solid var(--memo-border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen-title {
+      font-size: 0.95rem;
+      color: var(--memo-muted);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .hero-panel {
+      background: var(--memo-surface);
+      color: var(--memo-white);
+      border: 1px solid var(--memo-red);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .streak-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .habit-row {
+      background: var(--memo-surface);
+      border: 1.5px solid var(--memo-red);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .habit-row.done {
+      background: var(--memo-charcoal);
+      border-color: var(--memo-border);
+    }
+
+    .habit-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-height: 48px;
+      background: var(--memo-red);
+      color: var(--memo-white);
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      background: transparent;
+      color: var(--memo-muted);
+      border: 1px solid var(--memo-border);
+      border-radius: 10px;
+      padding: 0 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1px solid var(--memo-border);
+      background: var(--memo-surface);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .cal-cell.perfect {
+      background: var(--memo-red-soft);
+      border-color: var(--memo-red);
+      font-weight: 700;
+    }
+
+    .cal-cell.failed {
+      background: var(--memo-charcoal);
+      color: var(--memo-red-text);
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--memo-surface);
+      border: 1px solid var(--memo-border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--memo-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Memo: sistema visual</h1>
+      <p class="subtitle">Paleta rojo, negro y blanco. Maqueta de referencia para Jetpack Compose y Glance.</p>
+    </header>
+
+    <main class="screens-grid">
+      <!-- Pantalla Hoy -->
+      <section class="screen-card" aria-label="Pantalla Hoy">
+        <p class="screen-title">Pantalla Hoy</p>
+        <div class="hero-panel">
+          <div class="hero-top">
+            <!-- Sapo SVG -->
+            <svg width="56" height="56" viewBox="0 0 48 48" aria-label="Sapo de Memo">
+              <circle cx="14" cy="18" r="6" fill="#fff" stroke="#000" stroke-width="2.5"/>
+              <circle cx="34" cy="18" r="6" fill="#fff" stroke="#000" stroke-width="2.5"/>
+              <rect x="6" y="15" width="36" height="26" rx="14" fill="#fff" stroke="#000" stroke-width="2.5"/>
+              <circle cx="12" cy="31" r="3" fill="#e11d2e"/>
+              <circle cx="36" cy="31" r="3" fill="#e11d2e"/>
+              <circle cx="14" cy="17" r="2.3" fill="#e11d2e"/>
+              <circle cx="34" cy="17" r="2.3" fill="#e11d2e"/>
+              <path d="M17 31 Q21 28 24 31 Q27 34 31 31" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <p class="streak-num">0 días seguidos</p>
+            </div>
+            <!-- Llama SVG -->
+            <svg width="36" height="36" viewBox="0 0 48 48" aria-label="Llama apagada">
+              <path d="M24 4 C34 13 40 22 38 33 C36.5 40 30 44 24 44 C18 44 11.5 40 10 33 C8 22 14 13 24 4 Z" fill="#1a1a1e" stroke="#2e2e35" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <p style="margin:0;">Te falta una sola. Marcala como hecha y prendé la llama.</p>
+        </div>
+
+        <div class="habit-row">
+          <p class="habit-name">Ejemplo de racha pendiente</p>
+          <div class="btn-row">
+            <button type="button" class="btn-primary">Hecha</button>
+            <button type="button" class="btn-secondary">No la hago</button>
+          </div>
+        </div>
+
+        <div class="habit-row done">
+          <p class="habit-name">Ejemplo de racha hecha</p>
+        </div>
+      </section>
+
+      <!-- Pantalla Calendario -->
+      <section class="screen-card" aria-label="Pantalla Calendario">
+        <p class="screen-title">Pantalla Calendario</p>
+        <div class="cal-grid">
+          <div class="cal-cell perfect">1</div>
+          <div class="cal-cell perfect">2</div>
+          <div class="cal-cell failed">3</div>
+          <div class="cal-cell perfect">4</div>
+          <div class="cal-cell">5</div>
+          <div class="cal-cell">6</div>
+          <div class="cal-cell">7</div>
+        </div>
+        <p class="subtitle">Los días perfectos muestran la llama en rojo/blanco; tocar un día abre la corrección manual.</p>
+      </section>
+
+      <!-- Pantalla Resumen -->
+      <section class="screen-card" aria-label="Pantalla Resumen mensual">
+        <p class="screen-title">Pantalla Resumen mensual</p>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <span class="metric-val">--%</span>
+            <span class="metric-lbl">Cumplimiento</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">--</span>
+            <span class="metric-lbl">Días perfectos</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">-- d</span>
+            <span class="metric-lbl">Mejor racha</span>
+          </div>
+        </div>
+        <p class="subtitle">Todos los porcentajes y gráficos se calculan en vivo desde Room sin datos inventados.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

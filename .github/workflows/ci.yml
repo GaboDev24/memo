@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Correr tests unitarios
+        run: gradle testDebugUnitTest
+
+      - name: Correr Android Lint
+        run: gradle lintDebug
+
+      - name: Compilar APK de debug
+        run: gradle assembleDebug
+
+      - name: Subir APK de debug como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: memo-debug-apk
+          path: app/build/outputs/apk/debug/*.apk

@@ -1,0 +1,19 @@
+# Android / Gradle / Kotlin
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+app/build/
+captures/
+.navigation/
+output.json
+
+# Keystores y secretos (nunca subir al repositorio)
+*.jks
+*.keystore
+*.p12
+.env
+*.env
+google-services.json

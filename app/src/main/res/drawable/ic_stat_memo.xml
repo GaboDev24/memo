@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Silueta monocroma del sapo de Memo para barra de estado -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7.2,4.5a2.8,2.8 0 1,1 0,5.6a2.8,2.8 0 1,1 0,-5.6zM16.8,4.5a2.8,2.8 0 1,1 0,5.6a2.8,2.8 0 1,1 0,-5.6zM4,13.5c0,-3.5 3.6,-5.5 8,-5.5s8,2 8,5.5c0,3.8 -3.2,6.5 -8,6.5s-8,-2.7 -8,-6.5z" />
+</vector>

@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Llama apagada: gris carbón con contorno tenue -->
+    <path
+        android:fillColor="#FF1A1A1E"
+        android:strokeColor="#FF2E2E35"
+        android:strokeWidth="2.2"
+        android:pathData="M24,4 C34,13 40,22 38,33 C36.5,40 30,44 24,44 C18,44 11.5,40 10,33 C8,22 14,13 24,4 Z" />
+</vector>

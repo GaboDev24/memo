@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Memo</string>
+    <string name="widget_compact_name">Memo — Racha</string>
+    <string name="widget_large_name">Memo — Pendientes</string>
+    <string name="widget_description_compact">Muestra la llama, tus días seguidos y cuántas rachas te faltan hoy.</string>
+    <string name="widget_description_large">Lista de rachas pendientes de hoy para marcar sin abrir la app.</string>
+</resources>

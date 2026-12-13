@@ -1,0 +1,51 @@
+{
+  "project": "Memo",
+  "license": "MIT",
+  "assets": [
+    {
+      "id": "toad_compose_vector",
+      "file": "app/src/main/java/com/memo/app/mascot/ToadView.kt",
+      "states": ["HAPPY", "NEUTRAL", "WORRIED", "ANGRY", "SLEEPING", "CELEBRATING"],
+      "format": "Compose Canvas Vector",
+      "source": "Original (creado desde cero)",
+      "license": "MIT",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "flame_compose_vector",
+      "file": "app/src/main/java/com/memo/app/mascot/FlameView.kt",
+      "states": ["LIT", "OFF"],
+      "format": "Compose Canvas Vector",
+      "source": "Original (creado desde cero)",
+      "license": "MIT",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "widget_vectors",
+      "files": [
+        "app/src/main/res/drawable/ic_widget_toad_happy.xml",
+        "app/src/main/res/drawable/ic_widget_toad_worried.xml",
+        "app/src/main/res/drawable/ic_widget_flame_lit.xml",
+        "app/src/main/res/drawable/ic_widget_flame_off.xml"
+      ],
+      "format": "Android VectorDrawable",
+      "source": "Original (creado desde cero)",
+      "license": "MIT",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "adaptive_launcher_icon",
+      "files": [
+        "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+        "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+        "app/src/main/res/drawable/ic_launcher_foreground.xml",
+        "app/src/main/res/drawable/ic_launcher_background.xml",
+        "app/src/main/res/drawable/ic_launcher_monochrome.xml"
+      ],
+      "format": "Android Adaptive Icon VectorDrawable",
+      "source": "Original (creado desde cero)",
+      "license": "MIT",
+      "technical_checks_passed": true
+    }
+  ]
+}
