@@ -200,7 +200,7 @@ class GitHubUpdater @Inject constructor(
         return try {
             val pm = context.packageManager
             val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                PackageManager.GET_SIGNING_CERTIFICATES
+                PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
             } else {
                 PackageManager.GET_SIGNATURES
             }
@@ -218,7 +218,8 @@ class GitHubUpdater @Inject constructor(
     @Suppress("DEPRECATION")
     private fun extractCertHashes(pkgInfo: android.content.pm.PackageInfo): Set<String> {
         val sigs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            pkgInfo.signingInfo?.apkContentsSigners?.toList().orEmpty()
+            pkgInfo.signingInfo?.apkContentsSigners?.toList()?.takeIf { it.isNotEmpty() }
+                ?: pkgInfo.signatures?.toList().orEmpty()
         } else {
             pkgInfo.signatures?.toList().orEmpty()
         }

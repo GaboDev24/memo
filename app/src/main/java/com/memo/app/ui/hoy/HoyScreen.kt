@@ -2,6 +2,7 @@ package com.memo.app.ui.hoy
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -35,6 +36,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -49,6 +51,7 @@ import com.memo.app.mascot.FlameView
 import com.memo.app.mascot.ToadView
 import com.memo.app.ui.components.HabitIcons
 import com.memo.app.ui.components.isReduceMotionEnabled
+import com.memo.app.ui.components.pressBounce
 import com.memo.app.ui.theme.MemoColors
 
 @Composable
@@ -66,10 +69,13 @@ fun HoyScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
+            val fabInteraction = remember { MutableInteractionSource() }
             FloatingActionButton(
                 onClick = onCreateHabit,
+                interactionSource = fabInteraction,
                 containerColor = MemoColors.RedPrimary,
-                contentColor = MemoColors.White
+                contentColor = MemoColors.White,
+                modifier = Modifier.pressBounce(fabInteraction, reduceMotion)
             ) {
                 Icon(Icons.Rounded.Add, contentDescription = "Nueva racha")
             }
@@ -175,9 +181,11 @@ fun HoyScreen(
                 items(pendingItems, key = { it.habit.id }) { item ->
                     PendingHabitRow(
                         item = item,
+                        reduceMotion = reduceMotion,
                         onDone = { viewModel.markDone(item.habit.id) },
                         onSkip = { viewModel.markSkipped(item.habit.id) },
-                        onEdit = { onEditHabit(item.habit.id) }
+                        onEdit = { onEditHabit(item.habit.id) },
+                        modifier = if (reduceMotion) Modifier else Modifier.animateItem()
                     )
                 }
             }
@@ -195,7 +203,8 @@ fun HoyScreen(
                     FinishedHabitRow(
                         item = item,
                         onUndo = { viewModel.undoToPending(item.habit.id) },
-                        onEdit = { onEditHabit(item.habit.id) }
+                        onEdit = { onEditHabit(item.habit.id) },
+                        modifier = if (reduceMotion) Modifier else Modifier.animateItem()
                     )
                 }
             }
@@ -253,15 +262,17 @@ fun HoyScreen(
 @Composable
 private fun PendingHabitRow(
     item: TodayHabitItem,
+    reduceMotion: Boolean,
     onDone: () -> Unit,
     onSkip: () -> Unit,
-    onEdit: () -> Unit
+    onEdit: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.5.dp, MemoColors.RedPrimary),
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Row(
@@ -302,8 +313,10 @@ private fun PendingHabitRow(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
+                val doneInteraction = remember { MutableInteractionSource() }
                 Button(
                     onClick = onDone,
+                    interactionSource = doneInteraction,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MemoColors.RedPrimary,
                         contentColor = MemoColors.White
@@ -311,17 +324,22 @@ private fun PendingHabitRow(
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 48.dp)
+                        .pressBounce(doneInteraction, reduceMotion)
                 ) {
                     Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Hecha")
                 }
 
+                val skipInteraction = remember { MutableInteractionSource() }
                 OutlinedButton(
                     onClick = onSkip,
+                    interactionSource = skipInteraction,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
-                    modifier = Modifier.heightIn(min = 48.dp)
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .pressBounce(skipInteraction, reduceMotion)
                 ) {
                     Icon(Icons.Rounded.Block, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
@@ -336,13 +354,14 @@ private fun PendingHabitRow(
 private fun FinishedHabitRow(
     item: TodayHabitItem,
     onUndo: () -> Unit,
-    onEdit: () -> Unit
+    onEdit: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val isDone = item.status == HabitDayStatus.DONE
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onEdit)
     ) {
