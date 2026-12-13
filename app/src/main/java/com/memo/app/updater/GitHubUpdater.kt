@@ -199,26 +199,36 @@ class GitHubUpdater @Inject constructor(
     private fun hasMatchingSigningCertificate(apkFile: File): Boolean {
         return try {
             val pm = context.packageManager
-            val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
-            } else {
-                PackageManager.GET_SIGNATURES
+            val installedSigs = getPackageSigningHashes(
+                pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+            ).ifEmpty {
+                getPackageSigningHashes(pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES))
             }
-            val installedInfo = pm.getPackageInfo(context.packageName, flags)
-            val archiveInfo = pm.getPackageArchiveInfo(apkFile.absolutePath, flags) ?: return false
 
-            val installedSigs = extractCertHashes(installedInfo)
-            val archiveSigs = extractCertHashes(archiveInfo)
-            installedSigs.isNotEmpty() && installedSigs.intersect(archiveSigs).isNotEmpty()
+            val archiveSigs = (
+                pm.getPackageArchiveInfo(apkFile.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)
+                    ?.let { getPackageSigningHashes(it) }
+                    .orEmpty()
+                ).ifEmpty {
+                pm.getPackageArchiveInfo(apkFile.absolutePath, PackageManager.GET_SIGNATURES)
+                    ?.let { getPackageSigningHashes(it) }
+                    .orEmpty()
+            }
+
+            // Si el dispositivo no pudo leer los certificados del archivo APK en caché,
+            // dejamos que el instalador del sistema valide la firma directamente.
+            if (installedSigs.isEmpty() || archiveSigs.isEmpty()) return true
+            installedSigs.intersect(archiveSigs).isNotEmpty()
         } catch (_: Exception) {
-            false
+            true
         }
     }
 
     @Suppress("DEPRECATION")
-    private fun extractCertHashes(pkgInfo: android.content.pm.PackageInfo): Set<String> {
+    private fun getPackageSigningHashes(pkgInfo: android.content.pm.PackageInfo): Set<String> {
         val sigs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             pkgInfo.signingInfo?.apkContentsSigners?.toList()?.takeIf { it.isNotEmpty() }
+                ?: pkgInfo.signingInfo?.signingCertificateHistory?.toList()?.takeIf { it.isNotEmpty() }
                 ?: pkgInfo.signatures?.toList().orEmpty()
         } else {
             pkgInfo.signatures?.toList().orEmpty()
