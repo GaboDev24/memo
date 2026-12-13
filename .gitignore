@@ -17,3 +17,8 @@ output.json
 .env
 *.env
 google-services.json
+
+# Archivos de proyecto
+memo-cert.pem
+memo-key.pem
+memo-release.jsk

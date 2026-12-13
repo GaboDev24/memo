@@ -9,6 +9,7 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionParametersOf
 import androidx.glance.action.actionStartActivity
@@ -16,6 +17,7 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.cornerRadius
@@ -116,8 +118,10 @@ class MarkHabitDoneAction : ActionCallback {
     }
 }
 
-/** Widget compacto: contador + llama + sapo. */
+/** Widget compacto: contador + llama + sapo (adaptable al tamaño elegido). */
 class MemoCompactWidget : GlanceAppWidget() {
+    override val sizeMode = SizeMode.Exact
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val snapshot = loadSnapshot(context)
         provideContent {
@@ -128,11 +132,13 @@ class MemoCompactWidget : GlanceAppWidget() {
 
 @Composable
 private fun CompactWidgetContent(snapshot: WidgetSnapshot) {
+    val size = LocalSize.current
+    val isUltraCompact = size.height < 85.dp
     val allDone = snapshot.totalScheduledToday > 0 && snapshot.pendingHabits.isEmpty()
     val toadRes = if (allDone || snapshot.totalScheduledToday == 0) {
-        R.drawable.ic_widget_toad_happy
+        R.drawable.toad_happy
     } else {
-        R.drawable.ic_widget_toad_worried
+        R.drawable.toad_worried
     }
     val flameRes = if (snapshot.flameState.isLit) {
         R.drawable.ic_widget_flame_lit
@@ -140,57 +146,96 @@ private fun CompactWidgetContent(snapshot: WidgetSnapshot) {
         R.drawable.ic_widget_flame_off
     }
 
-    Column(
-        modifier = GlanceModifier
-            .fillMaxSize()
-            .background(WidgetBlack)
-            .padding(12.dp)
-            .clickable(actionStartActivity<MainActivity>()),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    val statusText = when {
+        snapshot.totalScheduledToday == 0 -> "Sin rachas"
+        snapshot.pendingHabits.isEmpty() -> "Todo listo"
+        snapshot.pendingHabits.size == 1 -> "Falta 1"
+        else -> "Faltan ${snapshot.pendingHabits.size}"
+    }
+
+    if (isUltraCompact) {
         Row(
-            modifier = GlanceModifier.fillMaxWidth(),
+            modifier = GlanceModifier
+                .fillMaxSize()
+                .background(WidgetBlack)
+                .padding(horizontal = 10.dp, vertical = 6.dp)
+                .clickable(actionStartActivity<MainActivity>()),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
                 provider = ImageProvider(toadRes),
                 contentDescription = "Sapo de Memo",
-                modifier = GlanceModifier.size(34.dp)
+                modifier = GlanceModifier.size(28.dp)
             )
-            Spacer(modifier = GlanceModifier.defaultWeight())
+            Spacer(modifier = GlanceModifier.width(8.dp))
+            Text(
+                text = statusText,
+                style = TextStyle(
+                    color = if (snapshot.pendingHabits.isEmpty()) WidgetWhite else WidgetRed,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold
+                ),
+                modifier = GlanceModifier.defaultWeight()
+            )
             Image(
                 provider = ImageProvider(flameRes),
                 contentDescription = "Llama de racha",
-                modifier = GlanceModifier.size(28.dp)
+                modifier = GlanceModifier.size(22.dp)
             )
-            Spacer(modifier = GlanceModifier.width(4.dp))
+            Spacer(modifier = GlanceModifier.width(3.dp))
             Text(
                 text = "${snapshot.flameState.streakDays}d",
-                style = TextStyle(color = WidgetWhite, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                style = TextStyle(color = WidgetWhite, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             )
         }
+    } else {
+        Column(
+            modifier = GlanceModifier
+                .fillMaxSize()
+                .background(WidgetBlack)
+                .padding(10.dp)
+                .clickable(actionStartActivity<MainActivity>()),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                modifier = GlanceModifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Image(
+                    provider = ImageProvider(toadRes),
+                    contentDescription = "Sapo de Memo",
+                    modifier = GlanceModifier.size(30.dp)
+                )
+                Spacer(modifier = GlanceModifier.defaultWeight())
+                Image(
+                    provider = ImageProvider(flameRes),
+                    contentDescription = "Llama de racha",
+                    modifier = GlanceModifier.size(24.dp)
+                )
+                Spacer(modifier = GlanceModifier.width(4.dp))
+                Text(
+                    text = "${snapshot.flameState.streakDays}d",
+                    style = TextStyle(color = WidgetWhite, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                )
+            }
 
-        Spacer(modifier = GlanceModifier.height(10.dp))
+            Spacer(modifier = GlanceModifier.height(6.dp))
 
-        val statusText = when {
-            snapshot.totalScheduledToday == 0 -> "Sin rachas hoy"
-            snapshot.pendingHabits.isEmpty() -> "Todo listo por hoy"
-            snapshot.pendingHabits.size == 1 -> "Te falta 1 racha"
-            else -> "Faltan ${snapshot.pendingHabits.size} rachas"
-        }
-        Text(
-            text = statusText,
-            style = TextStyle(
-                color = if (snapshot.pendingHabits.isEmpty()) WidgetWhite else WidgetRed,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold
+            Text(
+                text = statusText,
+                style = TextStyle(
+                    color = if (snapshot.pendingHabits.isEmpty()) WidgetWhite else WidgetRed,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold
+                )
             )
-        )
+        }
     }
 }
 
 /** Widget grande: cabecera con sapo/llama + lista interactiva de pendientes. */
 class MemoLargeWidget : GlanceAppWidget() {
+    override val sizeMode = SizeMode.Exact
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val snapshot = loadSnapshot(context)
         provideContent {
@@ -203,9 +248,9 @@ class MemoLargeWidget : GlanceAppWidget() {
 private fun LargeWidgetContent(snapshot: WidgetSnapshot) {
     val allDone = snapshot.totalScheduledToday > 0 && snapshot.pendingHabits.isEmpty()
     val toadRes = if (allDone || snapshot.totalScheduledToday == 0) {
-        R.drawable.ic_widget_toad_happy
+        R.drawable.toad_happy
     } else {
-        R.drawable.ic_widget_toad_worried
+        R.drawable.toad_worried
     }
     val flameRes = if (snapshot.flameState.isLit) {
         R.drawable.ic_widget_flame_lit
