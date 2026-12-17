@@ -27,7 +27,7 @@ fun ToadView(
     mood: ToadMood,
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
-    size: Dp = 76.dp
+    size: Dp = 104.dp
 ) {
     val bounceScale = if (!reduceMotion && (mood == ToadMood.CELEBRATING || mood == ToadMood.HAPPY)) {
         val transition = rememberInfiniteTransition(label = "toadBounce")
@@ -45,12 +45,12 @@ fun ToadView(
     }
 
     val (drawableRes, description) = when (mood) {
-        ToadMood.HAPPY -> R.drawable.toad_happy to "Sapo contento"
-        ToadMood.NEUTRAL -> R.drawable.toad_neutral to "Sapo atento"
-        ToadMood.WORRIED -> R.drawable.toad_worried to "Sapo insistente"
-        ToadMood.ANGRY -> R.drawable.toad_angry to "Sapo enojado"
-        ToadMood.SLEEPING -> R.drawable.toad_sleeping to "Sapo dormido"
-        ToadMood.CELEBRATING -> R.drawable.toad_celebrating to "Sapo celebrando hito"
+        ToadMood.HAPPY -> R.drawable.toad_happy to "Memo contento"
+        ToadMood.NEUTRAL -> R.drawable.toad_neutral to "Memo atento"
+        ToadMood.WORRIED -> R.drawable.toad_worried to "Memo insistente"
+        ToadMood.ANGRY -> R.drawable.toad_angry to "Memo enojado"
+        ToadMood.SLEEPING -> R.drawable.toad_sleeping to "Memo dormido"
+        ToadMood.CELEBRATING -> R.drawable.toad_celebrating to "Memo celebrando hito"
     }
 
     Image(

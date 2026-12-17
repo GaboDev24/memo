@@ -164,8 +164,8 @@ private fun CompactWidgetContent(snapshot: WidgetSnapshot) {
         ) {
             Image(
                 provider = ImageProvider(toadRes),
-                contentDescription = "Sapo de Memo",
-                modifier = GlanceModifier.size(28.dp)
+                contentDescription = "Memo",
+                modifier = GlanceModifier.size(36.dp)
             )
             Spacer(modifier = GlanceModifier.width(8.dp))
             Text(
@@ -203,8 +203,8 @@ private fun CompactWidgetContent(snapshot: WidgetSnapshot) {
             ) {
                 Image(
                     provider = ImageProvider(toadRes),
-                    contentDescription = "Sapo de Memo",
-                    modifier = GlanceModifier.size(30.dp)
+                    contentDescription = "Memo",
+                    modifier = GlanceModifier.size(40.dp)
                 )
                 Spacer(modifier = GlanceModifier.defaultWeight())
                 Image(
@@ -272,8 +272,8 @@ private fun LargeWidgetContent(snapshot: WidgetSnapshot) {
         ) {
             Image(
                 provider = ImageProvider(toadRes),
-                contentDescription = "Sapo de Memo",
-                modifier = GlanceModifier.size(32.dp)
+                contentDescription = "Memo",
+                modifier = GlanceModifier.size(42.dp)
             )
             Spacer(modifier = GlanceModifier.width(8.dp))
             Text(

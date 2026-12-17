@@ -88,7 +88,7 @@ fun HoyScreen(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Cabecera de estado: Sapo + Llama + Días seguidos
+            // Cabecera de estado: Memo + Llama + Días seguidos
             item {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
@@ -105,11 +105,14 @@ fun HoyScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f)
+                            ) {
                                 ToadView(
                                     mood = state.toadMood,
                                     reduceMotion = reduceMotion,
-                                    size = 68.dp
+                                    size = 104.dp
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {

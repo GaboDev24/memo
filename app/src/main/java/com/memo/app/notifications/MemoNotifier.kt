@@ -114,7 +114,7 @@ object MemoNotifier {
         val notification = NotificationCompat.Builder(context, NotificationChannels.CHANNEL_SUMMARY)
             .setSmallIcon(R.drawable.ic_stat_memo)
             .setContentTitle("Llama encendida: $streakDays días seguidos")
-            .setContentText("Completaste todo lo de hoy. El sapo aprueba.")
+            .setContentText("Completaste todo lo de hoy. Memo aprueba.")
             .setColor(0xFFE11D2E.toInt())
             .setSilent(true)
             .setAutoCancel(true)
@@ -190,7 +190,7 @@ object MemoNotifier {
         val morning = listOf(
             "Acordate de $habitName. Cuanto antes lo liquides, mejor.",
             "Buen día. Tenés pendiente $habitName.",
-            "El sapo te mira: hoy toca $habitName."
+            "Memo te mira: hoy toca $habitName."
         )
         val afternoon = listOf(
             "Seguimos con $habitName pendiente. Marcala como hecha.",
@@ -200,7 +200,7 @@ object MemoNotifier {
         val night = listOf(
             "Último tramo del día: te falta $habitName antes de las 00:00.",
             "Se cierra el día y $habitName sigue pendiente. No cortes la racha.",
-            "El sapo ya está impaciente por $habitName."
+            "Memo ya está impaciente por $habitName."
         )
         val pool = when {
             hourOfDay < 13 -> morning

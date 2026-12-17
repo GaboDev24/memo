@@ -87,7 +87,7 @@ fun SummaryScreen(
             }
         }
 
-        // Mensaje del sapo
+        // Mensaje de Memo
         item {
             Surface(
                 shape = RoundedCornerShape(16.dp),
@@ -99,7 +99,7 @@ fun SummaryScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(16.dp)
                 ) {
-                    ToadView(mood = state.toadMood, reduceMotion = reduceMotion, size = 64.dp)
+                    ToadView(mood = state.toadMood, reduceMotion = reduceMotion, size = 88.dp)
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = summary.toadMessage,
